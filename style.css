@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --sky-deep: #182238;
+  --sky-mid: #3d5a80;
+  --sky-glow: #f4a261;
+  --glass: rgba(255, 255, 255, 0.10);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --text-light: #f7f9fc;
+  --text-muted: #b8c4d9;
+  --radius: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Manrope', sans-serif;
+  color: var(--text-light);
+  background:
+    radial-gradient(circle at 18% 20%, rgba(244, 162, 97, 0.25), transparent 45%),
+    linear-gradient(160deg, var(--sky-deep) 0%, var(--sky-mid) 55%, #24406b 100%);
+  background-attachment: fixed;
+  padding: 24px;
+  overflow: hidden;
+}
+
+/* drifting cloud atmosphere behind the card */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  z-index: 0;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+body::before {
+  width: 320px;
+  height: 320px;
+  background: #ffffff;
+  top: -80px;
+  left: -60px;
+}
+
+body::after {
+  width: 260px;
+  height: 260px;
+  background: var(--sky-glow);
+  bottom: -60px;
+  right: -40px;
+  animation-duration: 26s;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(40px, 30px); }
+}
+
+.weather-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 380px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 60px rgba(9, 14, 27, 0.45);
+  padding: 36px 30px 30px;
+  text-align: center;
+}
+
+.weather-container h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+  margin: 0 0 26px;
+  color: var(--text-light);
+}
+
+.search-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+#city-input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-light);
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+#city-input::placeholder {
+  color: var(--text-muted);
+}
+
+#city-input:focus {
+  border-color: var(--sky-glow);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+#search-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--sky-glow);
+  color: #1b2230;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#search-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(244, 162, 97, 0.35);
+}
+
+#search-btn:active {
+  transform: translateY(0);
+}
+
+#search-btn:focus-visible,
+#city-input:focus-visible {
+  outline: 2px solid var(--sky-glow);
+  outline-offset: 2px;
+}
+
+.weather-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#weather-icon {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 8px 18px rgba(244, 162, 97, 0.35));
+}
+
+#city-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 1.35rem;
+  margin: 4px 0 0;
+  color: var(--text-light);
+}
+
+#temperature {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 3.2rem;
+  margin: 6px 0;
+  background: linear-gradient(180deg, #ffffff, var(--sky-glow));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1;
+}
+
+#description {
+  margin: 0 0 18px;
+  font-size: 1rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+#humidity,
+#wind-speed {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  margin: 4px 0;
+}
+
+@media (max-width: 420px) {
+  .weather-container {
+    padding: 28px 20px 24px;
+  }
+
+  #temperature {
+    font-size: 2.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}
