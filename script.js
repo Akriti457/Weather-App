@@ -8,7 +8,7 @@ const humidity = document.getElementById("humidity");
 const windSpeed = document.getElementById("wind-speed");
 const weatherIcon = document.getElementById("weather-icon");
 
-const apiKey = "cc5685c22f36ef82a7e6280760dd9d5a";
+const apiKey = "";
 
 async function getWeather(city) {
 
